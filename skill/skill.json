@@ -1,0 +1,28 @@
+{
+  "name": "postnews_auto_publisher",
+  "version": "1.0.0",
+  "description": "Telegram panel + game content harvester + auto publisher",
+  "entry": "main.py",
+  "inputs": {
+    "action": {
+      "type": "string",
+      "description": "Action to run: postnews, status, settings, posted, test_image, auto_on, auto_off, set_time, set_site, add_chat, remove_chat"
+    },
+    "game_name": {
+      "type": "string",
+      "description": "Optional game name for postnews or test_image"
+    },
+    "chat_id": {
+      "type": "string",
+      "description": "Telegram chat/channel ID for add_chat or remove_chat"
+    },
+    "site_url": {
+      "type": "string",
+      "description": "Game listing site URL for set_site"
+    },
+    "post_time": {
+      "type": "string",
+      "description": "Daily publish time in HH:MM format for set_time"
+    }
+  }
+}

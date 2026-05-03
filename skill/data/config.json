@@ -1,0 +1,25 @@
+{
+  "telegram": {
+    "bot_token": "",
+    "admin_user_ids": [],
+    "target_chat_ids": []
+  },
+  "ai_api_key": "",
+  "site_url": "https://h5.game-app543.com/game",
+  "auto_mode": "loop",
+  "last_run_date": "",
+  "last_run_result": "",
+  "publisher": {
+    "enabled": false,
+    "default_interval_minutes": 60,
+    "source_urls": []
+  },
+  "scheduler": {
+    "enabled": false,
+    "post_time": "22:30",
+    "timezone": "Asia/Taipei"
+  },
+  "openclaw": {
+    "skill_enabled": true
+  }
+}

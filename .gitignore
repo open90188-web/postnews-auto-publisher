@@ -1,0 +1,6 @@
+data/config.json
+data/posted_log.json
+*.log
+__pycache__/
+*.pyc
+.env
