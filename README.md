@@ -1,141 +1,166 @@
-# Postnews Auto Publisher
+# 🚀 Postnews Auto Publisher
 
-Telegram panel + game content harvester + auto publisher, packaged as an OpenClaw Skill.
+> Telegram 自动发文系统
+> 自动抓取游戏内容 + AI 生成文案 + 定时发布
+> Packaged as an OpenClaw Skill
 
-## Features
+---
 
-- Telegram control panel with inline buttons
-- Manual publishing with `/postnews 游戏名`
-- Scheduled auto publishing
-- Loop mode for daily content when every game has already been posted
-- OpenClaw Skill entrypoint in `skill/main.py`
+## ✨ What is this?
 
-## Install
+Postnews Auto Publisher is an automation tool that:
 
-```bash
-pip install -r requirements.txt
-python3 -m playwright install chromium
-```
+* 🔍 Scrapes game content from websites
+* ✍️ Generates Chinese marketing copy using AI
+* 📤 Publishes automatically to Telegram channels
+* ⏰ Supports scheduled and loop posting
 
-If your Playwright runtime uses Firefox, install it as well:
+👉 Built for **Telegram growth / game operations / content automation**
 
-```bash
-python3 -m playwright install firefox
-```
+---
 
-## 一键部署
-
-安装：
+## ⚡ Quick Start（强烈推荐）
 
 ```bash
 bash install.sh
-```
-
-初始化配置：
-
-```bash
 python3 init_config.py
-```
-
-启动：
-
-```bash
 bash start.sh
 ```
 
-查看状态：
+👉 3步即可跑起来
+
+---
+
+## ✨ Features
+
+* ✅ Telegram control panel (inline buttons)
+* ✅ Manual publishing `/postnews 游戏名`
+* ✅ Scheduled auto publishing
+* ✅ Loop mode（自动循环内容）
+* ✅ AI-generated copywriting
+* ✅ Multi-channel support
+* ✅ OpenClaw Skill integration
+
+---
+
+## 🤖 Telegram Commands
+
+* `/panel`
+* `/postnews`
+* `/postnews 游戏名`
+* `/poststatus`
+* `/settings`
+* `/posted`
+* `/test_image 游戏名`
+* `/auto_on`
+* `/auto_off`
+
+---
+
+## 🧩 中文说明
+
+### 🚀 项目用途
+
+这是一个**自动化运营工具**：
+
+* 自动抓游戏内容
+* 自动写文案（AI）
+* 自动发 Telegram
+* 支持定时 / 自动循环
+
+👉 适用于：
+
+* 游戏运营
+* TG频道运营
+* AI内容分发
+
+---
+
+## ⚙️ 一键部署
 
 ```bash
-bash status.sh
+bash install.sh
+python3 init_config.py
+bash start.sh
 ```
 
-停止：
+---
 
-```bash
-bash stop.sh
-```
-
-## Configure
-
-Copy the example config and fill in your own values:
+## ⚙️ Configure
 
 ```bash
 cp data/config.example.json data/config.json
 ```
 
-Edit `data/config.json`:
+填写：
 
-- `telegram.bot_token`: Telegram Bot Token
-- `telegram.admin_user_ids`: admin user IDs for system notifications
-- `telegram.target_chat_ids`: channels/groups that receive published game posts
-- `ai_api_key`: AI API key used by the content generator
-- `site_url`: game listing site
-- `scheduler.enabled`: enable or disable auto publishing
-- `scheduler.post_time`: daily publish time, `HH:MM`
-- `scheduler.timezone`: timezone, for example `Asia/Taipei`
-- `auto_mode`: `strict` or `loop`
+* `telegram.bot_token`
+* `telegram.target_chat_ids`
+* `ai_api_key`
+* `scheduler.post_time`
 
-First use requirements:
+---
 
-- You must fill in your own `telegram.bot_token`.
-- You must fill in your own `telegram.target_chat_ids`.
-- You must fill in your own `ai_api_key`.
-- Do not upload your own `data/config.json` to a public repository.
+## 🔄 Auto Mode
 
-Do not put Bot Token, AI API Key, or chat IDs in `skill/skill.json`.
+| 模式     | 行为   |
+| ------ | ---- |
+| strict | 发完停止 |
+| loop   | 自动循环 |
 
-## Start Telegram Panel
+---
+
+## 🧠 OpenClaw Skill
 
 ```bash
-python3 bot/tg_panel_bot.py
-```
-
-Useful Telegram commands:
-
-- `/panel`
-- `/postnews 青楼大掌柜`
-- `/poststatus`
-- `/settings`
-- `/posted`
-- `/test_image 青楼大掌柜`
-- `/auto_on`
-- `/auto_off`
-
-## OpenClaw Skill Usage
-
-Run actions through the packaged skill:
-
-```bash
-openclaw run postnews_auto_publisher '{"action":"postnews","game_name":"青楼大掌柜"}'
+openclaw run postnews_auto_publisher '{"action":"postnews"}'
 openclaw run postnews_auto_publisher '{"action":"status"}'
-openclaw run postnews_auto_publisher '{"action":"test_image","game_name":"青楼大掌柜"}'
 ```
 
-Additional examples:
+---
 
-```bash
-openclaw run postnews_auto_publisher '{"action":"auto_on"}'
-openclaw run postnews_auto_publisher '{"action":"set_time","post_time":"22:30"}'
-openclaw run postnews_auto_publisher '{"action":"set_site","site_url":"https://h5.game-app543.com/game"}'
-openclaw run postnews_auto_publisher '{"action":"add_chat","chat_id":"YOUR_TARGET_CHAT_ID"}'
+## 🔐 Security Notice
+
+本项目不包含任何敏感信息：
+
+* ❌ Bot Token
+* ❌ API Key
+* ❌ Chat ID
+
+⚠️ 请勿上传 `data/config.json`
+
+---
+
+## 📁 Structure
+
+```
+post/
+├── bot/
+├── core/
+├── scheduler/
+├── skill/
+├── data/
 ```
 
-## Share
+---
 
-To share this Skill with another user:
+## 🚀 Use Cases
 
-1. Share the project directory without `data/config.json` if it contains real secrets.
-2. Include `data/config.example.json`.
-3. The receiver installs dependencies, copies the example config, fills in their own secrets, then runs the Telegram panel or OpenClaw commands.
-4. Do not upload your own `data/config.json` to a public repository.
+* Telegram 自动发文
+* 游戏内容运营
+* AI 自动内容分发
+* 多频道增长
 
-Recommended files to share:
+---
 
-- `bot/`
-- `core/`
-- `scheduler/`
-- `skill/`
-- `data/config.example.json`
-- `data/posted_log.json`
-- `requirements.txt`
-- `README.md`
+## ⭐ Support
+
+If this helps you:
+
+👉 Star ⭐ this repo
+
+---
+
+## 📄 License
+
+MIT
