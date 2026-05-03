@@ -1,8 +1,10 @@
 # 🚀 Postnews Auto Publisher
+<img width="1536" height="1024" alt="cover" src="https://github.com/user-attachments/assets/98f37607-7716-4490-b61b-cdb70edb861d" />
 
 > Telegram 自动发文系统
 > 自动抓取游戏内容 + AI 生成文案 + 定时发布
 > Packaged as an OpenClaw Skill
+
 
 ---
 
